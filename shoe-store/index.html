@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLE — Магазин обуви</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="#" class="logo">SOLE<span>.</span></a>
+
+    <nav class="navigation">
+        <a href="#home">Главная</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#about">О магазине</a>
+    </nav>
+
+    <div class="header-actions">
+        <button id="accountBtn" class="icon-btn" aria-label="Профиль">♙</button>
+        <button id="cartBtn" class="icon-btn cart-button" aria-label="Корзина">
+            🛍 <span id="cartCount">0</span>
+        </button>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="eyebrow">НОВАЯ КОЛЛЕКЦИЯ 2026</p>
+            <h1>Твой стиль.<br>Твой шаг.</h1>
+            <p class="hero-description">
+                Современная обувь для тех, кто выбирает комфорт
+                и индивидуальность.
+            </p>
+            <a href="#catalog" class="primary-btn">Смотреть каталог →</a>
+        </div>
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000"
+                alt="Красные спортивные кроссовки">
+        </div>
+    </section>
+
+    <section class="catalog section" id="catalog">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">НАШ ВЫБОР</p>
+                <h2>Популярная обувь</h2>
+            </div>
+            <p>Найди свою идеальную пару.</p>
+        </div>
+
+        <div class="catalog-controls">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Поиск обуви..."
+                aria-label="Поиск обуви">
+
+            <select id="categoryFilter" aria-label="Категория обуви">
+                <option value="all">Все категории</option>
+                <option value="sneakers">Кроссовки</option>
+                <option value="classic">Классика</option>
+                <option value="sport">Спортивная</option>
+            </select>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+    </section>
+
+    <section class="about section" id="about">
+        <p class="eyebrow">О НАС</p>
+        <h2>Обувь, которая<br>подчёркивает тебя.</h2>
+        <p>
+            SOLE — магазин современной обуви.
+            Мы объединяем стиль, удобство и качество.
+        </p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="#" class="logo">SOLE<span>.</span></a>
+    <p>© 2026 SOLE Store. Все права защищены.</p>
+</footer>
+
+<!-- Корзина -->
+<div class="overlay" id="cartOverlay">
+    <div class="drawer">
+        <div class="drawer-header">
+            <h2>Корзина</h2>
+            <button class="close-btn" id="closeCart">✕</button>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Итого:</span>
+                <strong id="cartTotal">0 сомони</strong>
+            </div>
+            <button id="checkoutBtn" class="primary-btn full-btn">
+                Оформить заказ
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Личный кабинет -->
+<div class="modal-overlay" id="accountOverlay">
+    <div class="modal">
+        <div class="drawer-header">
+            <h2>Мой кабинет</h2>
+            <button class="close-btn" id="closeAccount">✕</button>
+        </div>
+
+        <div class="profile-icon">♙</div>
+
+        <label for="userName">Ваше имя</label>
+        <input id="userName" type="text" placeholder="Введите имя">
+
+        <label for="userEmail">Ваш email</label>
+        <input id="userEmail" type="email" placeholder="Введите email">
+
+        <button id="saveProfile" class="primary-btn full-btn">
+            Сохранить профиль
+        </button>
+
+        <p id="profileMessage" class="profile-message"></p>
+    </div>
+</div>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

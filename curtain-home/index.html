@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CURTAIN HOME — Магазин штор</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<header class="header">
+    <a href="#" class="logo">CURTAIN<span>HOME.</span></a>
+
+    <nav class="navigation">
+        <a href="#home">Главная</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#about">О нас</a>
+    </nav>
+
+    <div class="header-actions">
+        <button id="accountBtn">Аккаунт</button>
+        <button id="cartBtn">
+            Корзина <span id="cartCount">0</span>
+        </button>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="subtitle">КРАСОТА В КАЖДОЙ ДЕТАЛИ</p>
+
+            <h1>Создай уют<br>в своём доме.</h1>
+
+            <p>
+                Стильные шторы, которые превращают
+                обычную комнату в особенное пространство.
+            </p>
+
+            <a href="#catalog" class="primary-btn">
+                Смотреть каталог
+            </a>
+        </div>
+    </section>
+
+    <section class="categories section">
+        <p class="subtitle">НАШ АССОРТИМЕНТ</p>
+        <h2>Выбери свой стиль</h2>
+
+        <div class="category-list">
+            <button class="category-btn active" data-category="all">
+                Все шторы
+            </button>
+
+            <button class="category-btn" data-category="Классические">
+                Классические
+            </button>
+
+            <button class="category-btn" data-category="Блэкаут">
+                Блэкаут
+            </button>
+
+            <button class="category-btn" data-category="Тюль">
+                Тюль
+            </button>
+
+            <button class="category-btn" data-category="Римские">
+                Римские
+            </button>
+        </div>
+    </section>
+
+    <section class="catalog section" id="catalog">
+
+        <div class="section-heading">
+            <div>
+                <p class="subtitle">CURTAIN COLLECTION</p>
+                <h2>Популярные модели</h2>
+            </div>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Найти шторы..."
+            >
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+    </section>
+
+    <section class="cart-section section" id="cart">
+        <p class="subtitle">ВАШ ВЫБОР</p>
+        <h2>Корзина</h2>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            Итого: <strong id="cartTotal">0 TJS</strong>
+        </div>
+
+        <button class="primary-btn" id="checkoutBtn">
+            Оформить заказ
+        </button>
+    </section>
+
+    <section class="account-section section" id="account">
+        <p class="subtitle">ЛИЧНЫЙ КАБИНЕТ</p>
+        <h2>Ваш профиль</h2>
+
+        <div id="accountContent"></div>
+    </section>
+
+    <section class="about section" id="about">
+        <p class="subtitle">О НАШЕМ МАГАЗИНЕ</p>
+        <h2>Уют начинается с деталей.</h2>
+
+        <p>
+            CURTAIN HOME — магазин стильных штор
+            для создания красивого и уютного интерьера.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <a href="#" class="logo">CURTAIN<span>HOME.</span></a>
+    <p>© 2026 CURTAIN HOME. Все права защищены.</p>
+</footer>
+
+<script src="data/curtains.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

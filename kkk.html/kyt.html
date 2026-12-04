@@ -1,0 +1,693 @@
+html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLE — Магазин обуви</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="#" class="logo">SOLE<span>.</span></a>
+
+    <nav class="navigation">
+        <a href="#home">Главная</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#about">О магазине</a>
+    </nav>
+
+    <div class="header-actions">
+        <button id="accountBtn" class="icon-btn" aria-label="Профиль">♙</button>
+        <button id="cartBtn" class="icon-btn cart-button" aria-label="Корзина">
+            🛍 <span id="cartCount">0</span>
+        </button>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="eyebrow">НОВАЯ КОЛЛЕКЦИЯ 2026</p>
+            <h1>Твой стиль.<br>Твой шаг.</h1>
+            <p class="hero-description">
+                Современная обувь для тех, кто выбирает комфорт
+                и индивидуальность.
+            </p>
+            <a href="#catalog" class="primary-btn">Смотреть каталог →</a>
+        </div>
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000"
+                alt="Красные спортивные кроссовки">
+        </div>
+    </section>
+
+    <section class="catalog section" id="catalog">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">НАШ ВЫБОР</p>
+                <h2>Популярная обувь</h2>
+            </div>
+            <p>Найди свою идеальную пару.</p>
+        </div>
+
+        <div class="catalog-controls">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Поиск обуви..."
+                aria-label="Поиск обуви">
+
+            <select id="categoryFilter" aria-label="Категория обуви">
+                <option value="all">Все категории</option>
+                <option value="sneakers">Кроссовки</option>
+                <option value="classic">Классика</option>
+                <option value="sport">Спортивная</option>
+            </select>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+    </section>
+
+    <section class="about section" id="about">
+        <p class="eyebrow">О НАС</p>
+        <h2>Обувь, которая<br>подчёркивает тебя.</h2>
+        <p>
+            SOLE — магазин современной обуви.
+            Мы объединяем стиль, удобство и качество.
+        </p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="#" class="logo">SOLE<span>.</span></a>
+    <p>© 2026 SOLE Store. Все права защищены.</p>
+</footer>
+
+<!-- Корзина -->
+<div class="overlay" id="cartOverlay">
+    <div class="drawer">
+        <div class="drawer-header">
+            <h2>Корзина</h2>
+            <button class="close-btn" id="closeCart">✕</button>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Итого:</span>
+                <strong id="cartTotal">0 сомони</strong>
+            </div>
+            <button id="checkoutBtn" class="primary-btn full-btn">
+                Оформить заказ
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Личный кабинет -->
+<div class="modal-overlay" id="accountOverlay">
+    <div class="modal">
+        <div class="drawer-header">
+            <h2>Мой кабинет</h2>
+            <button class="close-btn" id="closeAccount">✕</button>
+        </div>
+
+        <div class="profile-icon">♙</div>
+
+        <label for="userName">Ваше имя</label>
+        <input id="userName" type="text" placeholder="Введите имя">
+
+        <label for="userEmail">Ваш email</label>
+        <input id="userEmail" type="email" placeholder="Введите email">
+
+        <button id="saveProfile" class="primary-btn full-btn">
+            Сохранить профиль
+        </button>
+
+        <p id="profileMessage" class="profile-message"></p>
+    </div>
+</div>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
+
+
+/* HEADER */
+
+.header {
+    height: 80px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: #9dbd00;
+}
+
+.navigation {
+    display: flex;
+    gap: 35px;
+}
+
+.navigation a {
+    font-size: 14px;
+    color: #555;
+    transition: .2s;
+}
+
+.navigation a:hover {
+    color: #9dbd00;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.icon-btn {
+    border: none;
+    background: transparent;
+    font-size: 23px;
+    position: relative;
+}
+
+#cartCount {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: var(--accent);
+    border-radius: 50%;
+    font-size: 10px;
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+}
+
+/* HERO */
+
+.hero {
+    background: var(--light);
+    margin: 30px 5%;
+    min-height: 490px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.hero-content {
+    padding: 60px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 6vw, 82px);
+    line-height: 1.05;
+    letter-spacing: -5px;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 390px;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    height: 100%;
+    min-height: 490px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BUTTONS */
+
+.primary-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px 25px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: #444;
+    transform: translateY(-2px);
+}
+
+/* CATALOG */
+
+.section {
+    padding: 85px 7%;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.section-heading h2,
+.about h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    letter-spacing: -2px;
+}
+
+.section-heading > p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.catalog-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.catalog-controls input,
+.catalog-controls select {
+    padding: 15px;
+    border: 1px solid var(--border);
+    background: white;
+    outline: none;
+}
+
+.catalog-controls input {
+    flex: 1;
+}
+
+.catalog-controls input:focus,
+.catalog-controls select:focus {
+    border-color: #999;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product-card {
+    min-width: 0;
+}
+
+.product-image {
+    position: relative;
+    background: var(--light);
+    height: 250px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+}
+
+.product-info {
+    padding: 17px 0;
+}
+
+.product-info h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.product-category {
+    font-size: 11px;
+    color: var(--gray);
+    margin-bottom: 12px;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.product-price {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.add-btn {
+    padding: 10px 13px;
+    background: var(--black);
+    color: white;
+    border: none;
+    font-size: 11px;
+}
+
+.add-btn:hover {
+    background: #555;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--gray);
+    padding: 40px;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--light);
+    text-align: center;
+}
+
+.about h2 {
+    margin-bottom: 20px;
+}
+
+.about > p:last-child {
+    max-width: 450px;
+    margin: auto;
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* OVERLAYS */
+
+.overlay,
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
+}
+
+.overlay.active,
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.drawer {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: min(440px, 100%);
+    height: 100%;
+    background: white;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: .3s;
+}
+
+.overlay.active .drawer {
+    transform: translateX(0);
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.drawer-header h2 {
+    font-size: 23px;
+}
+
+.close-btn {
+    border: none;
+    background: transparent;
+    font-size: 22px;
+}
+
+.cart-items {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.cart-item {
+    display: flex;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-item img {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    background: var(--light);
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info h3 {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.cart-item-info p {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.quantity-controls button {
+    width: 25px;
+    height: 25px;
+    border: 1px solid var(--border);
+    background: white;
+}
+
+.remove-btn {
+    border: none;
+    background: transparent;
+    color: #c44;
+    font-size: 12px;
+}
+
+.cart-footer {
+    padding-top: 20px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.full-btn {
+    width: 100%;
+}
+
+.cart-empty {
+    text-align: center;
+    color: var(--gray);
+    padding: 50px 0;
+}
+
+/* PROFILE */
+
+.modal-overlay {
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.modal {
+    background: white;
+    width: min(420px, 100%);
+    padding: 30px;
+    border-radius: 5px;
+    transform: translateY(20px);
+    transition: .3s;
+}
+
+.modal-overlay.active .modal {
+    transform: translateY(0);
+}
+
+.profile-icon {
+    width: 65px;
+    height: 65px;
+    background: var(--light);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 30px;
+    margin: 0 auto 25px;
+}
+
+.modal label {
+    display: block;
+    font-size: 12px;
+    margin: 15px 0 8px;
+}
+
+.modal input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    outline: none;
+}
+
+.modal .primary-btn {
+    margin-top: 22px;
+}
+
+.profile-message {
+    font-size: 12px;
+    color: #568000;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-content {
+        padding: 35px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        height: 65px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .navigation {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        margin: 15px 3%;
+    }
+
+    .hero-content {
+        padding: 35px 25px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .hero-image {
+        min-height: 270px;
+        height: 270px;
+    }
+
+    .section {
+        padding: 60px 5%;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading > p {
+        margin-top: 12px;
+    }
+
+    .catalog-controls {
+        flex-direction: column;
+    }
+
+    .products-grid {
+        gap: 15px;
+    }
+
+    .product-image {
+        height: 170px;
+    }
+
+    .product-info h3 {
+        font-size: 13px;
+    }
+
+    .product-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
